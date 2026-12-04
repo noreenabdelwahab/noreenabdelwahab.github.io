@@ -6,20 +6,19 @@ author_profile: true
 ---
 
 {% assign news_posts = site.posts
-   | where_exp: "post", "post.categories contains 'news'" %}
+   | where_exp: "post", "post.tags contains 'news'"
+   | sort: "date"
+   | reverse %}
 
+<table style="border: none;">
 {% for post in news_posts %}
-  <h3>
-    <a href="{{ post.url | relative_url }}">
-      {{ post.title }}
-    </a>
-  </h3>
-
-  <p><small>
-    {{ post.date | date: "%B %-d, %Y" }}
-  </small></p>
-
+<tr style="border: none;">
+<td style="width: 110px; white-space: nowrap; vertical-align: top; border: none;">
+  <strong>{{ post.date | date: "%b %Y" }}</strong>
+</td>
+<td style="vertical-align: top; border: none;">
   {{ post.excerpt }}
-
-  <hr>
+</td>
+</tr>
 {% endfor %}
+</table>

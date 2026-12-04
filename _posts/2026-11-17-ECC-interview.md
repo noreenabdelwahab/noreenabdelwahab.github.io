@@ -8,4 +8,4 @@ categories:
   - news
 ---
 
-Interviewed by ECC. Check out the post [here]( https://ece.ubc.ca/meet-the-students-shaping-the-future-of-automation-and-control-at-ubc/).
+Check out my latest interviewed with UBC's ECE department [here]( https://ece.ubc.ca/meet-the-students-shaping-the-future-of-automation-and-control-at-ubc/).

@@ -27,13 +27,14 @@ Across my research and teaching activities, I enjoy communicating complex ideas 
    | sort: "date"
    | reverse %}
 
-<table>
+<table style="border: none;">
 {% for post in news_posts limit:3 %}
-<tr>
-<td style="width: 110px; white-space: nowrap;">
-  {{ post.date | date: "%b %Y" }}
+<tr style="border: none;">
+<td style="width: 110px; white-space: nowrap; vertical-align: top; border: none;">
+  <!-- {{ post.date | date: "%b %Y" }} -->
+  <strong>{{ post.date | date: "%b %Y" }}</strong>
 </td>
-<td>
+<td style="vertical-align: top; border: none;">
   {{ post.excerpt }}
 </td>
 </tr>
