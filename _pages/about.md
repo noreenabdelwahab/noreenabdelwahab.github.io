@@ -19,19 +19,24 @@ I completed a BSc in Mechanical Engineering with a Minor in Mechatronics, and re
 Across my research and teaching activities, I enjoy communicating complex ideas clearly and creatively and bridging theory with real-world systems. Thanks for checking out my website, I'm always happy to discuss my research or related projects. 
 
 
+
 ## Latest News
 
 {% assign news_posts = site.posts
-   | where_exp: "post", "post.categories contains 'news'" %}
+   | where_exp: "post", "post.tags contains 'news'"
+   | sort: "date"
+   | reverse %}
 
+<table>
 {% for post in news_posts limit:3 %}
-
-**[{{ post.title }}]({{ post.url | relative_url }})**
-
-<small>{{ post.date | date: "%B %-d, %Y" }}</small>
-
-{{ post.excerpt }}
-
+<tr>
+<td style="width: 110px; white-space: nowrap;">
+  {{ post.date | date: "%b %Y" }}
+</td>
+<td>
+  {{ post.excerpt }}
+</td>
+</tr>
 {% endfor %}
-
+</table>
 [View all news →]({{ '/news/' | relative_url }})
